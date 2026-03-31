@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Leaders Builder School - Online Examination Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background:
+        url('logo.png') center 80px / 340px no-repeat fixed,
+        linear-gradient(#f78e05, #07f007);
+    background-attachment: fixed;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+.container {
+    width: 92%;
+    max-width: 960px;
+    background: rgba(255,255,255,0.96);
+    margin: 36px auto;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
+}
+h1 { text-align: center; font-size: 34px; color: darkgreen; font-weight: 700; margin-bottom: 2px; }
+h2 { text-align: center; color: brown; margin-top: 4px; margin-bottom: 8px; font-size: 18px; }
+label { font-weight: 700; margin-top: 12px; display: block; }
+select, input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    background: darkgreen;
+    border: none;
+    color: white;
+    font-size: 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.18s;
+}
+button:hover { background: #0a530a; }
+.question-box {
+    margin-bottom: 16px;
+    padding: 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fafafa;
+}
+.question-box p { margin: 0 0 8px 0; font-weight: 600; }
+#timer { font-size: 20px; color: red; font-weight: 700; text-align: center; margin: 12px 0; }
+.note { font-size: 13px; color: #333; margin-top: 8px; text-align:center; }
+.row { display:flex; gap:10px; }
+.col { flex:1; }
+@media (max-width:600px){ .row{flex-direction:column;} }
+
+<!-- School Logo 
+<img src="logo.png" alt="School Logo" class="w-40 mb-6 mx-auto">
+</style> v 
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@2/dist/email.min.js"></script>
+<script>
+  (function(){ if (window.emailjs) { emailjs.init("wZnQZJGEOT4HTskPg"); } })();
+</script>
+</head>
+<body>
+
+<div class="container">
+  <h1>LEADERS BUILDER COLLEGE</h1>
+  <h2>SENIOR SECONDARY THREE</h2>
+  
+  <div id="timer"></div>
+
+  <h3 style="text-align:center;">Student Registration</h3>
+
+  <label for="student_name">Student Name:</label>
+  <input type="text" id="student_name" placeholder="Full name">
+
+  <div class="row">
+    <div class="col">
+      <label for="class_name">Class:</label>
+      <select id="class_name">
+        <option>SSS-3</option>
+        
+      </select>
+    </div>
+
+    <div class="col">
+      <label for="subject">Select Subject:</label>
+      <select id="subject">
+        <option>MATHEMATICS</option>
+        <option>ENGLISH</option>
+        <option>AGRICULTURE</option>
+        <option>PHYSICS</option>
+        <option>CHEMISTRY</option>
+        <option>DATA PROCESSING</option>
+        <option>COMMERCE</option>
+        <option>MARKETING</option>
+        <option>ACCOUNTING</option>
+        <option>ECONOMICS</option>
+        <option>FOOD AND NUTRITION</option>
+        <option>C.R.S</option>
+        <option>LIT-IN-ENGLISH</option>
+        <option>BIOLOGY</option>
+        <option>GOVERNMENT</option>
+         <option>CIVIC EDUCATION</option>
+      </select>
+    </div>
+  </div>
+
+  <label for="code">Enter 4-Digit Exam Code:</label>
+  <input type="text" id="code" placeholder="e.g. 1023" maxlength="4" inputmode="numeric" pattern="\d{4}">
+
+  <button id="startBtn">Start Exam</button>
+
+  <hr style="margin:20px 0;">
+
+  <form id="exam" style="display:none;">
+    <h2 id="subjectTitle"></h2>
+    <div id="questions"></div>
+    <button type="button" id="submitBtn">Submit Exam</button>
+  </form>
+
+  <p class="note">You have 25 minutes to complete the exam. Unsubmitted answers are scored as incorrect.</p>
+</div>
+
+<script>
+const questionsDB = {
+  "MATHEMATICS":[
+  {
+    "q": "Simplify: ¾ ÷ 1½ × 2⅔",
+    "a": ["1", "2", "3", "4"],
+    "c": 0
+  },
+  {
+    "q": "If 2^(x+1) = 8^(x-1), find x",
+    "a": ["2", "3", "4", "5"],
+    "c": 2
+  },
+  {
+    "q": "Solve: 3x² - 5x - 2 = 0",
+    "a": ["-1/3, 2", "1/3, -2", "3, -2", "-3, 2"],
+    "c": 0
+  },
+  {
+    "q": "Factorize: 2x² - 8",
+    "a": ["2(x-2)(x+2)", "2(x-4)(x+4)", "(2x-4)(x+2)", "2(x-2)²"],
+    "c": 0
+  },
+  {
+    "q": "If y = 2/x, find y when x = -4",
+    "a": ["-1/2", "1/2", "-2", "2"],
+    "c": 0
+  },
+  {
+    "q": "Solve: (x+2)/3 - (x-1)/2 = 4",
+    "a": ["13", "-13", "11", "-11"],
+    "c": 0
+  },
+  {
+    "q": "If log₁₀2 = 0.3010, find log₁₀8",
+    "a": ["0.3010", "0.9030", "0.6020", "1.2040"],
+    "c": 1
+  },
+  {
+    "q": "Solve for x: 4x - 3 = 2x + 7",
+    "a": ["5", "3", "2", "4"],
+    "c": 0
+  },
+  {
+    "q": "Find the value of 3² × 3³",
+    "a": ["3⁵", "3⁶", "3⁴", "3⁷"],
+    "c": 0
+  },
+  {
+    "q": "Simplify: √64 + √36",
+    "a": ["14", "10", "8", "6"],
+    "c": 0
+  },
+  {
+    "q": "Solve: 5x - 2 = 3x + 8",
+    "a": ["5", "3", "4", "2"],
+    "c": 0
+  },
+  {
+    "q": "If 3x = 81, find x",
+    "a": ["4", "3", "2", "5"],
+    "c": 0
+  },
+  {
+    "q": "Simplify: 2½ + 1¾",
+    "a": ["4¼", "4½", "4¾", "4"],
+    "c": 0
+  },
+  {
+    "q": "Find the value of x in 2x/3 = 8",
+    "a": ["12", "6", "4", "8"],
+    "c": 0
+  },
+  {
+    "q": "If a = 3, b = 2, find a² + b²",
+    "a": ["13", "9", "4", "5"],
+    "c": 0
+  },
+  {
+    "q": "Solve: x² - 5x + 6 = 0",
+    "a": ["2,3", "-2,-3", "1,6", "-1,-6"],
+    "c": 0
+  },
+  {
+    "q": "Factorize: x² - 9",
+    "a": ["(x-3)(x+3)", "(x-9)(x+9)", "(x-3)²", "(x+3)²"],
+    "c": 0
+  },
+  {
+    "q": "If y = 3x - 2, find y when x = 4",
+    "a": ["10", "12", "14", "8"],
+    "c": 0
+  },
+  {
+    "q": "Simplify: 3x + 2x - 5x",
+    "a": ["0", "x", "-x", "5x"],
+    "c": 0
+  },
+  {
+    "q": "Solve: 2(x - 3) = 10",
+    "a": ["8", "5", "7", "6"],
+    "c": 1
+  },
+  {
+    "q": "Find the area of triangle with base 12cm and height 5cm",
+    "a": ["30 cm²", "60 cm²", "17 cm²", "34 cm²"],
+    "c": 0
+  },
+  {
+    "q": "Circle circumference 44cm. Find radius (π=22/7)",
+    "a": ["7cm", "14cm", "21cm", "28cm"],
+    "c": 0
+  },
+  {
+    "q": "Volume of cylinder radius 7cm, height 10cm (π=22/7)",
+    "a": ["1540 cm³", "154 cm³", "220 cm³", "440 cm³"],
+    "c": 0
+  },
+  {
+    "q": "Interior angle of regular polygon is 156°. How many sides?",
+    "a": ["12", "15", "18", "24"],
+    "c": 1
+  },
+  {
+    "q": "Perimeter of rectangle length 8cm, diagonal 10cm",
+    "a": ["28cm", "36cm", "24cm", "32cm"],
+    "c": 0
+  },
+  {
+    "q": "Find area of circle radius 7cm (π=22/7)",
+    "a": ["154 cm²", "144 cm²", "164 cm²", "174 cm²"],
+    "c": 0
+  },
+  {
+    "q": "Volume of cube side 5cm",
+    "a": ["125 cm³", "100 cm³", "150 cm³", "175 cm³"],
+    "c": 0
+  },
+  {
+    "q": "Total surface area of cube side 4cm",
+    "a": ["96 cm²", "64 cm²", "48 cm²", "80 cm²"],
+    "c": 0
+  },
+  {
+    "q": "Find area of trapezium parallel sides 8cm, 12cm, height 5cm",
+    "a": ["50 cm²", "40 cm²", "60 cm²", "70 cm²"],
+    "c": 0
+  },
+  {
+    "q": "Circumference of circle radius 14cm (π=22/7)",
+    "a": ["88cm", "44cm", "66cm", "22cm"],
+    "c": 0
+  }
+],
+  "ENGLISH":[
+    {q:"Opposite of 'difficult'?", a:["Easy","Hard","Strong","Weak"], c:0},
+    {q:"He ___ to school daily.", a:["go","goes","went","going"], c:1},
+    {q:"Synonym of 'happy'?", a:["sad","glad","angry","tired"], c:1},
+    {q:"Plural of 'child'?", a:["childs","childes","children","childrens"], c:2},
+    {q:"Correct spelling?", a:["Enviroment","Environment","Envaironment","Enverenment"], c:1},
+    {q:"Past tense of 'write'?", a:["writed","written","wrote","writing"], c:2},
+    {q:"Which is a noun?", a:["run","beauty","quickly","on"], c:1},
+    {q:"Opposite of 'brave'?", a:["cowardly","strong","bold","fearless"], c:0},
+    {q:"Correct punctuation: 'wheres John'", a:["Where's John?","Wheres John.","Wheres John?","Where John?"], c:0},
+    {q:"Figure of speech: 'as white as snow'", a:["Metaphor","Simile","Irony","Hyperbole"], c:1}
+  ],
+  "DATA PROCESSING":[
+  {
+    "q": "_____ process structuring and organizing data",
+    "a": ["model", "data modelling", "modelling"],
+    "c": 1
+  },
+  {
+    "q": "The major concept of data modelling is to ______",
+    "a": [
+      "translate simple system design to complex representation of data",
+      "translate complex system design to simple representation of data",
+      "translate complex system design to complex representation of data"
+    ],
+    "c": 1
+  },
+  {
+    "q": "The term data model refers to two different things – data organization and ______",
+    "a": ["data model", "data processing", "data structure"],
+    "c": 2
+  },
+  {
+    "q": "One of the following is an example of a DBMS package",
+    "a": ["MS Word", "MS PowerPoint", "MS Access"],
+    "c": 2
+  },
+  {
+    "q": "_____ model organizes data using two fundamental constructs called record and set",
+    "a": ["Network", "Relational", "Object-oriented"],
+    "c": 0
+  },
+  {
+    "q": "_____ database model is organized into an upside-down tree-like structure",
+    "a": ["Hierarchical", "Relational", "Network"],
+    "c": 0
+  },
+  {
+    "q": "The hardware component that is used to output data is the _____",
+    "a": ["monitor", "joystick", "casing"],
+    "c": 0
+  },
+  {
+    "q": "The hardware component that is used to input data is the _____",
+    "a": ["monitor", "plotter", "keyboard"],
+    "c": 2
+  },
+  {
+    "q": "The following are all computer hardware except the _____",
+    "a": ["mouse", "software", "keyboard"],
+    "c": 1
+  },
+  {
+    "q": "Components of a computer system can be classified into the following except",
+    "a": ["hardware", "human ware", "software"],
+    "c": 1
+  },
+  {
+    "q": "An operating system is an example of ______",
+    "a": ["application software", "loader software", "executive"],
+    "c": 2
+  },
+  {
+    "q": "The instructions given to the machine to perform some specific tasks are called _____",
+    "a": ["recorded video", "hardware", "software"],
+    "c": 2
+  },
+  {
+    "q": "Microsoft Windows is an example of operating system",
+    "a": ["True", "False"],
+    "c": 0
+  },
+  {
+    "q": "Without an operating system, the computer system is useless",
+    "a": ["True", "False"],
+    "c": 0
+  },
+  {
+    "q": "Which of the following is a computer professional?",
+    "a": ["computer engineer", "bit", "mechanic"],
+    "c": 0
+  },
+  {
+    "q": "Which of the following is not a computer professional?",
+    "a": ["computer analyst", "data processing", "trader", "Data analyst"],
+    "c": 2
+  },
+  {
+    "q": "Which of the following computer professional is not generally accepted as a good profession",
+    "a": ["Hacker", "Data analyst", "computer analyst", "graphic designer"],
+    "c": 0
+  },
+  {
+    "q": "Which of this is a quality of a computer professional",
+    "a": ["he must be diligent", "he must be hardworking", "he must be faithful", "all of the above"],
+    "c": 3
+  },
+  {
+    "q": "The teacher that teaches computer or data processing is not a computer professional",
+    "a": ["True", "False", "None", "All"],
+    "c": 1
+  },
+  {
+    "q": "Convert 42 to binary",
+    "a": ["101010", "101000", "010110", "110011"],
+    "c": 0
+  }
+],
+  "PHYSICS":[
+    {
+      "q": "Which of the following statements is/are correct about heat? I. Heat is a form of energy II. Heat affects temperature III. Heat is a fundamental quantity",
+      "a": ["I & II", "I & III", "II & III", "I only"],
+      "c": 0
+    },
+    {
+      "q": "Which of the following is a wrong unit of temperature?",
+      "a": ["Kelvin", "Fahrenheit", "Joules", "Degree Celsius"],
+      "c": 2
+    },
+    {
+      "q": "Which of the following factors will affect the quantity of heat energy in a body?",
+      "a": ["The nature of the body", "The length of the body", "Volume of the body", "The density of the body"],
+      "c": 0
+    },
+    {
+      "q": "How much heat is needed to raise the temperature of 120g of water through 33°C (c = 4200 Jkg⁻¹K⁻¹)?",
+      "a": ["16.32J", "166.32J", "1663.2J", "16632J"],
+      "c": 3
+    },
+    {
+      "q": "Calculate the quantity of heat required to raise the temperature of 2kg of copper from 30°C to 79°C (c = 400 Jkg⁻¹K⁻¹)",
+      "a": ["45200J", "69200J", "29200J", "39200J"],
+      "c": 3
+    },
+    {
+      "q": "Calculate the specific heat capacity of a substance of mass 1.6 × 10⁻⁴ kg if 48J raises temperature from 28°C to 48°C",
+      "a": ["15000 Jkg⁻¹K⁻¹", "15000 Jkg⁻¹", "1500 J", "15000 JK⁻¹"],
+      "c": 0
+    },
+    {
+      "q": "A gas obeys Boyle’s law. If its volume is doubled at constant temperature, the new pressure is",
+      "a": ["2P", "3P", "P/2", "P/3"],
+      "c": 2
+    },
+    {
+      "q": "The quantity of heat required to raise the temperature of a unit mass of a substance by 1°C is called",
+      "a": ["Heat capacity of fusion", "Specific heat capacity of vaporization", "Specific heat capacity", "Specific latent heat"],
+      "c": 2
+    },
+    {
+      "q": "Which of the following allow transmission of sound waves? I. Air II. Liquids III. Solids",
+      "a": ["I & II only", "I & III only", "II & III only", "I, II & III only"],
+      "c": 3
+    },
+    {
+      "q": "Which factors affect the speed of sound in air? I. Temperature II. Pressure III. Frequency",
+      "a": ["I only", "II only", "I & II only", "II & III only"],
+      "c": 2
+    },
+    {
+      "q": "Which wave property is used to measure the depth of the sea?",
+      "a": ["Diffraction", "Interference", "Refraction", "Reflection"],
+      "c": 3
+    },
+    {
+      "q": "Which of the following is not a property of longitudinal waves?",
+      "a": ["Compression", "Reflection", "Refraction", "Diffraction"],
+      "c": 1
+    },
+    {
+      "q": "The maximum displacement of particles from equilibrium is called",
+      "a": ["Wave velocity", "Period", "Wavelength", "Amplitude"],
+      "c": 3
+    },
+    {
+      "q": "Which of the following is not a mechanical wave?",
+      "a": ["Water waves", "Radio waves", "Sound waves", "Waves in closed pipes"],
+      "c": 1
+    },
+    {
+      "q": "Relationship between velocity (V), wavelength (λ) and period (T)",
+      "a": ["λ = VT", "λ = V/T²", "T² = λV", "V = λT"],
+      "c": 0
+    },
+    {
+      "q": "Distance between a node and an antinode in a transverse wave",
+      "a": ["Wavelength", "Twice the wavelength", "Three quarters wavelength", "Quarter wavelength"],
+      "c": 3
+    },
+    {
+      "q": "Which of the following is not a force?",
+      "a": ["Friction", "Tension", "Weight", "Impulse"],
+      "c": 3
+    },
+    {
+      "q": "Which of the following is not an SI unit?",
+      "a": ["Ampere", "Kelvin", "Meter", "None of the above"],
+      "c": 3
+    },
+    {
+      "q": "A moving body possesses",
+      "a": ["Kinetic energy", "Potential energy", "Solar energy", "Mechanical energy"],
+      "c": 0
+    },
+    {
+      "q": "The SI unit of heat is",
+      "a": ["Newton", "Watt", "Joule", "Kilogram"],
+      "c": 2
+    },
+    {
+      "q": "Heat supplied that changes state without temperature change is",
+      "a": ["Latent heat", "Vaporization", "Heat of fusion", "Specific heat"],
+      "c": 0
+    },
+    {
+      "q": "Which particle also exists in the nucleus?",
+      "a": ["Electron", "Atom", "Proton", "Alpha particle"],
+      "c": 2
+    },
+    {
+      "q": "Motion of the centre of a rolling ball",
+      "a": ["Translational", "Oscillatory", "Random", "Rotational"],
+      "c": 0
+    },
+    {
+      "q": "Motion of a simple pendulum",
+      "a": ["Oscillatory", "Random", "Translational", "Rotational"],
+      "c": 0
+    },
+    {
+      "q": "Which of the following is not a derived unit?",
+      "a": ["Thrust", "Area", "Pressure", "Mass"],
+      "c": 3
+    },
+    {
+      "q": "Which surface absorbs radiant heat best?",
+      "a": ["White", "Red", "Black", "Yellow"],
+      "c": 2
+    },
+    {
+      "q": "Force that opposes motion",
+      "a": ["Friction", "Random", "Tension", "Upthrust"],
+      "c": 0
+    },
+    {
+      "q": "Unit of power",
+      "a": ["Newton", "Pascal", "Watt", "Joule"],
+      "c": 2
+    },
+    {
+      "q": "Force that pulls objects downward",
+      "a": ["Gravity", "Upthrust", "Tension", "Projectile"],
+      "c": 0
+    },
+    {
+      "q": "Instrument used to measure pressure",
+      "a": ["Thermometer", "Hydrometer", "Barometer", "Wind vane"],
+      "c": 2
+    },
+    {
+      "q": "Electric motor converts",
+      "a": ["Electrical to mechanical energy", "Mechanical to electrical energy", "Electrical to thermal energy", "Mechanical to sound energy"],
+      "c": 0
+    },
+    {
+      "q": "Which statement is not true about isotopes?",
+      "a": ["Same element", "Same chemical properties", "Same atomic mass", "Same mass number"],
+      "c": 3
+    },
+    {
+      "q": "Correct representation of atom with 28 electrons and 30 neutrons",
+      "a": ["3028X", "2830X", "5830X", "5828X", "302X"],
+      "c": 3
+    },
+    {
+      "q": "Bohr theory provides evidence for",
+      "a": ["Structure of atom", "Positive electron charge", "Energy levels in atom", "Positive proton charge"],
+      "c": 2
+    },
+    {
+      "q": "Particles that determine atomic mass",
+      "a": ["Protons and neutrons", "Neutrons only", "Protons and electrons", "Neutrons and electrons", "Protons only"],
+      "c": 0
+    },
+    {
+      "q": "Which name is not associated with atomic models?",
+      "a": ["Isaac Newton", "Niels Bohr", "J.J. Thomson", "Ernest Rutherford", "John Dalton"],
+      "c": 0
+    },
+    {
+      "q": "Decay from ³₁H to ³₂He involves emission of",
+      "a": ["Beta particle", "Gamma particle", "Alpha particle", "X-rays"],
+      "c": 0
+    },
+    {
+      "q": "Half-life when count drops from 600 to 150 in 60s",
+      "a": ["15s", "30s", "45s", "60s"],
+      "c": 1
+    },
+    {
+      "q": "Fraction remaining after 80h with half-life 20h",
+      "a": ["1/32", "1/16", "1/8", "15/16"],
+      "c": 0
+    },
+    {
+      "q": "Energy released when mass decreases by 0.02% of 1.0×10⁻³ kg (c = 3×10⁸ m/s)",
+      "a": ["1.8×10²⁰ J", "1.8×10¹³ J", "1.8×10¹¹ J", "1.8×10¹⁰ J"],
+      "c": 3
+    }
+  ],
+  "CHEMISTRY":[
+    {
+      "q": "The unit of rate of chemical reaction is",
+      "a": ["mol·dm⁻³·s⁻¹", "mol⁻¹·s⁻¹", "mol⁻¹", "s·mol⁻¹"],
+      "c": 0
+    },
+    {
+      "q": "Rate of chemical reaction depends on the following factors except",
+      "a": ["Rate at which gas is evolved", "Rate at which products are formed", "Rate at which colour of reaction changes", "Rate at which reactants diminish"],
+      "c": 2
+    },
+    {
+      "q": "Minimum or critical amount of energy required before a chemical reaction could occur is called",
+      "a": ["Reaction energy", "Effective collision", "Activation energy", "Activated complex"],
+      "c": 2
+    },
+    {
+      "q": "In the reaction N₂(g) + H₂(g) → NH₃(g), finely divided iron was used as a catalyst to",
+      "a": ["Increase the forward reaction", "Reduce the energy barrier", "Increase the surface area of reactants", "None of the above"],
+      "c": 1
+    },
+    {
+      "q": "These are factors affecting chemical reaction except",
+      "a": ["Surface area", "Catalyst", "Nature of reactants", "Activation energy"],
+      "c": 3
+    },
+    {
+      "q": "Reaction occurs when the colliding reactant particles",
+      "a": ["Have energy less than the energy barrier", "Have energy equal or greater than the energy barrier", "Have energy less than effective collision", "Have energy greater than that of the product"],
+      "c": 1
+    },
+    {
+      "q": "When ∆H is negative, the reaction is said to be",
+      "a": ["Exothermic", "Reversible", "Ionic", "Endothermic"],
+      "c": 0
+    },
+    {
+      "q": "Heat content of matter is sometimes called",
+      "a": ["Entropy", "Joule", "Enthalpy", "Energy change"],
+      "c": 2
+    },
+    {
+      "q": "Which of these processes is endothermic",
+      "a": ["Slaking of quicklime", "Formation of ammonia", "Combustion of graphite", "Dissolution of potassium trioxonitrate", "Acid with water"],
+      "c": 3
+    },
+    {
+      "q": "Two boys balanced with a see-saw game is an example of",
+      "a": ["Static equilibrium", "Dynamic equilibrium", "Homogeneous", "Mutual equilibrium"],
+      "c": 0
+    },
+    {
+      "q": "The scientist who defined acid as proton donor and base as proton acceptor is",
+      "a": ["Lewis", "Le Chatelier", "Arrhenius", "Brønsted-Lowry"],
+      "c": 3
+    },
+    {
+      "q": "A solution of potassium chloride is",
+      "a": ["Unionized", "Acidic", "Neutral but strongly hydrolyzed", "Neutral", "Alkaline"],
+      "c": 3
+    },
+    {
+      "q": "In the reaction SO₂(g) + O₂(g) ⇌ SO₃(g), the double arrows show",
+      "a": ["Reaction is in physical equilibrium", "Contact process", "Reaction involves both forward and backward reactions", "Reaction is rate-determining step"],
+      "c": 2
+    },
+    {
+      "q": "An isotope of hydrogen commonly referred to as heavy water is",
+      "a": ["Protium", "Deuterium", "Tritium", "Basic water"],
+      "c": 1
+    },
+    {
+      "q": "Which of the following metals can displace hydrogen from water or acid",
+      "a": ["Zinc", "Silver", "Potassium", "Heated magnesium"],
+      "c": 2
+    },
+    {
+      "q": "A major component of most natural and chemical substances is",
+      "a": ["Chloride", "Sulphur", "Oxygen", "Carbon"],
+      "c": 3
+    },
+    {
+      "q": "A chemical substance in which oxygen is combined with another element is",
+      "a": ["Oxide", "Acid", "Base", "Alkalide"],
+      "c": 0
+    },
+    {
+      "q": "........ flame is a type of flame",
+      "a": ["Natural", "Synthetic", "Carburizing", "Oxidizing"],
+      "c": 2
+    },
+    {
+      "q": "Bromine was discovered by",
+      "a": ["Ballard", "Scheele", "Courtois", "Cavendish"],
+      "c": 2
+    },
+    {
+      "q": "Apart from HCl, which other common gas is used in the fountain experiment",
+      "a": ["H₂S", "SO₂", "NH₃", "C₂H₂"],
+      "c": 2
+    },
+    {
+      "q": "Chlorine is a bleaching agent. This is NOT true with",
+      "a": ["Wet litmus paper", "Printer's ink", "Wet pawpaw leaf", "Most wet fabric dyes"],
+      "c": 1
+    },
+    {
+      "q": "Nitrogen combines directly with metals except",
+      "a": ["Cu", "Mg", "Ca", "Al"],
+      "c": 0
+    },
+    {
+      "q": "Oxidation state of nitrogen in Mg₃N₂ is",
+      "a": ["-3", "+3", "-2", "+2"],
+      "c": 0
+    },
+    {
+      "q": "Which of the following is an alkaline gas",
+      "a": ["NO₂", "NH₃", "N₂O", "N₂N₄"],
+      "c": 1
+    },
+    {
+      "q": "Nitrogen combines reversibly with hydrogen under",
+      "a": ["Catalyst", "High voltage electric spark", "Presence of trees of NO", "In vacuum"],
+      "c": 0
+    },
+    {
+      "q": "The minimum energy collided molecules must possess for effective collision is",
+      "a": ["Thermal energy", "Collision energy", "Activation energy", "Kinetic energy"],
+      "c": 2
+    },
+    {
+      "q": "To increase surface area of solid reactants to increase rate of reaction we",
+      "a": ["Grind them into powder", "Subject reactants to high pressure", "Alter direction of reaction", "Use reactants to diffuse densities"],
+      "c": 0
+    },
+    {
+      "q": "A chemical reaction in which heat is absorbed is said to be",
+      "a": ["Thermostatic", "Isothermal", "Exothermal", "Endothermal"],
+      "c": 3
+    },
+    {
+      "q": "A reaction in which ∆H is negative is",
+      "a": ["Isothermic", "Endothermic", "Adiabatic", "Exothermic"],
+      "c": 3
+    },
+    {
+      "q": "The most abundant element on Earth is",
+      "a": ["Nitrogen", "Helium", "Silicon", "Oxygen"],
+      "c": 3
+    },
+    {
+      "q": "A gas which is neutral to litmus and rekindles a glowing splinter is",
+      "a": ["O₂", "O₃", "H₂O₂", "H₂"],
+      "c": 3
+    },
+    {
+      "q": "The gas released when chlorine reacts with water in sunlight is",
+      "a": ["Cl₂", "H₂", "O₂", "N₂"],
+      "c": 2
+    },
+    {
+      "q": "A misty white fume produced when HCl gas reacts with ammonia is",
+      "a": ["NH₄OH", "NH₄Cl", "NaCl", "ZnCl₂"],
+      "c": 1
+    },
+    {
+      "q": "Nitrogen is found in which group of the periodic table",
+      "a": ["2", "5", "7", "6"],
+      "c": 1
+    },
+    {
+      "q": "Sulphur is extracted by",
+      "a": ["Frasch process", "Solvay process", "Haber process", "Contact process"],
+      "c": 0
+    },
+    {
+      "q": "Two boys balanced steadily on a see-saw is an example of",
+      "a": ["Static equilibrium", "Dynamic equilibrium", "Homogeneous equilibrium", "Mutual equilibrium"],
+      "c": 0
+    },
+    {
+      "q": "The substance written on the left-hand side of a chemical equation which participates in a chemical reaction is",
+      "a": ["Reactants", "Products", "Solvent", "Catalyst"],
+      "c": 0
+    },
+    {
+      "q": "Rusting of iron is an example of",
+      "a": ["Redox reaction", "Exothermic reaction", "Endothermic reaction", "Displacement reaction"],
+      "c": 0
+    },
+    {
+      "q": "........ alters the rate of chemical reaction",
+      "a": ["Catalyst", "Temperature", "Concentration", "All of the above"],
+      "c": 3
+    },
+    {
+      "q": "The difference between the heat content of the product and reactant is known as",
+      "a": ["Enthalpy change", "Entropy change", "Activation energy", "Free energy change"],
+      "c": 0
+    },
+    {
+      "q": "........ is the measure of degree of disorderliness and randomness of a substance",
+      "a": ["Entropy", "Enthalpy", "Gibbs free energy", "Activation energy"],
+      "c": 0
+    },
+    {
+      "q": "Equilibrium constant K is given as",
+      "a": ["[Products]/[Reactants]", "[Reactants]/[Products]", "Sum of concentrations", "Difference of concentrations"],
+      "c": 0
+    },
+    {
+      "q": "The unique position of hydrogen in the periodic table is due to",
+      "a": ["It is the lightest element", "It can form both ionic and covalent bonds", "It is a noble gas", "It is diatomic"],
+      "c": 1
+    },
+    {
+      "q": "To test for hydrogen, the gas burns with a ........ sound when a lighted splinter is inserted",
+      "a": ["Loud pop", "Silent burn", "Sizzling", "Crackling"],
+      "c": 0
+    },
+    {
+      "q": "The electronic configuration of oxygen is",
+      "a": ["1s² 2s² 2p⁴", "1s² 2s² 2p⁶", "1s² 2s¹ 2p³", "1s² 2s² 2p²"],
+      "c": 0
+    }
+  ],
+  "CIVIC EDUCATION":[
+    {
+      "q": "The process of involving majority of the citizens of a country in the decision making process is _______",
+      "a": ["Political stability", "Campaign", "Political participation", "Popular participation"],
+      "c": 2
+    },
+    {
+      "q": "_________ is governmental declaration that may suspend some normal activities of the executives, legislature and judiciary",
+      "a": ["Ban of politicians", "Emergency periods", "Suspension", "Free press"],
+      "c": 1
+    },
+    {
+      "q": "________ refers to the effective discharge of duties and obligations of upbringing of children by parents or guardians",
+      "a": ["Child abuse", "Responsible parenthood", "Child adoption", "National image"],
+      "c": 1
+    },
+    {
+      "q": "________ refers to the global proclamation specifying the rights of individuals",
+      "a": ["Citizenship", "Protesting", "Human rights", "UDHR"],
+      "c": 3
+    },
+    {
+      "q": "The 2023 presidential election was won by the presidential candidate of the APC named",
+      "a": ["Atiku", "Babajide Sanwolu", "Albert Macauley", "Bola Ahmed Tinubu"],
+      "c": 3
+    },
+    {
+      "q": "The following are causes of cultism except",
+      "a": ["Parental and home background", "Societal decay", "Peer group influence", "Education background"],
+      "c": 3
+    },
+    {
+      "q": "Responsible parenthood considers the following important issues except",
+      "a": ["Family size", "Child spacing", "Availability", "Patriotism"],
+      "c": 2
+    },
+    {
+      "q": "_______ refers to the process by which a country improves the social and economic well being of its citizens through the provision of amenities",
+      "a": ["Nationalism", "National consciousness", "National development", "National symbols"],
+      "c": 2
+    },
+    {
+      "q": "________ may be defined as a government in which all qualified adult citizens share the supreme power directly or indirectly through their elected representatives",
+      "a": ["Aristocracy", "Nazism", "Democracy", "All"],
+      "c": 2
+    },
+    {
+      "q": "_______ refers to the supremacy of the law over everyone, both the leaders and all preceding in a state",
+      "a": ["Pressure group", "Civil society", "Rule of law", "Nationality"],
+      "c": 2
+    },
+    {
+      "q": "The types or classes in which human rights can be grouped into are as follows except ________",
+      "a": ["Political right", "Economic right", "Civic rights", "Private right"],
+      "c": 3
+    },
+    {
+      "q": "Political _______ is the lack of interest in political programmes of a country due to one reason or another",
+      "a": ["Citizenship", "Parties", "Rights", "Apathy"],
+      "c": 3
+    },
+    {
+      "q": "The department called ministries are headed by",
+      "a": ["Senators", "Commissioners", "Army", "Government"],
+      "c": 1
+    },
+    {
+      "q": "Civil society is the aggregate of _______ organisations",
+      "a": ["Governmental", "Non-governmental", "Community", "Private"],
+      "c": 1
+    },
+    {
+      "q": "_______ is a professor of law",
+      "a": ["Abraham Lincoln", "A.V. Dicey", "Prof. Wole Soyinka", "Yakubu Gowon"],
+      "c": 1
+    },
+    {
+      "q": "______ are manifested through actions and reactions to different issues in life",
+      "a": ["Justice", "Protesting", "Rights", "Behaviour"],
+      "c": 3
+    },
+    {
+      "q": "Herbert Macaulay was born in",
+      "a": ["Germany", "Abuja", "Lagos", "Ibadan"],
+      "c": 2
+    },
+    {
+      "q": "The role of individuals in maintaining traffic regulations include",
+      "a": ["Knowing and obeying road signs", "Bribing the FRSC", "Rights", "UDHR"],
+      "c": 0
+    },
+    {
+      "q": "The ______ are the constitutionally established bodies empowered to protect and defend the territorial integrity of a democratic state against external aggression",
+      "a": ["FRSC", "Vigilante", "Armed forces", "Executive"],
+      "c": 2
+    },
+    {
+      "q": "Cultism is a national problem",
+      "a": ["True", "False", "Maybe", "Both"],
+      "c": 0
+    }
+  ],
+  "COMMERCE":[
+    {
+      "q": "Marketing involves",
+      "a": ["Production only", "Selling only", "Identifying customer needs", "None"],
+      "c": 2
+    },
+    {
+      "q": "Marketing mix includes",
+      "a": ["3Ps", "4Ps", "5Ps", "None"],
+      "c": 1
+    },
+    {
+      "q": "Market segmentation means",
+      "a": ["Dividing market", "Targeting all", "Ignoring customers", "None"],
+      "c": 0
+    },
+    {
+      "q": "Promotion involves",
+      "a": ["Advertising", "Selling", "Both A and B", "None"],
+      "c": 2
+    },
+    {
+      "q": "Marketing research helps in",
+      "a": ["Decision-making", "Ignoring trends", "No effect", "None"],
+      "c": 0
+    },
+    {
+      "q": "Proforma invoice is used for",
+      "a": ["Requesting payment", "Quoting prices", "Confirming order", "None"],
+      "c": 1
+    },
+    {
+      "q": "Means of payment include",
+      "a": ["Cash", "Cheque", "Electronic transfer", "All of the above"],
+      "c": 3
+    },
+    {
+      "q": "Bill of lading is used in",
+      "a": ["Air transport", "Sea transport", "Land transport", "None"],
+      "c": 1
+    },
+    {
+      "q": "Receipt is proof of",
+      "a": ["Payment", "Order", "Delivery", "None"],
+      "c": 0
+    },
+    {
+      "q": "Electronic payment methods include",
+      "a": ["POS", "Mobile money", "Both A and B", "None"],
+      "c": 2
+    },
+    {
+      "q": "Privatisation means",
+      "a": ["Government ownership", "Private ownership", "Joint ownership", "None"],
+      "c": 1
+    },
+    {
+      "q": "Commercialisation aims at",
+      "a": ["Profit", "Social welfare", "Efficiency", "None"],
+      "c": 0
+    },
+    {
+      "q": "Privatisation leads to",
+      "a": ["Increased efficiency", "Decreased efficiency", "No effect", "None"],
+      "c": 0
+    },
+    {
+      "q": "Examples of privatised firms in Nigeria include",
+      "a": ["NNPC", "NITEL", "Both A and B", "None"],
+      "c": 2
+    },
+    {
+      "q": "ECOWAS was formed in",
+      "a": ["1975", "1985", "1995", "None"],
+      "c": 0
+    }
+  ],
+  "MARKETING": [
+    {
+      "q": "What is the main goal of marketing?",
+      "a": ["To increase sales", "To create awareness", "To satisfy customer needs", "To promote products"],
+      "c": 2
+    },
+    {
+      "q": "What is market segmentation?",
+      "a": ["Dividing the market into smaller groups", "Targeting a single market", "Focusing on a specific product", "Ignoring market differences"],
+      "c": 0
+    },
+    {
+      "q": "What are the 4Ps of marketing?",
+      "a": ["Product, Price, Promotion, Place", "Product, Price, Place, Packaging", "Product, Promotion, Place, People", "Price, Promotion, Place, Packaging"],
+      "c": 0
+    },
+    {
+      "q": "What is the stage of the product life cycle where sales are increasing rapidly?",
+      "a": ["Introduction", "Growth", "Maturity", "Decline"],
+      "c": 1
+    },
+    {
+      "q": "What is the pricing strategy that involves setting a high price to maximize profit?",
+      "a": ["Skimming", "Penetration", "Competitive pricing", "Discount pricing"],
+      "c": 0
+    },
+    {
+      "q": "What is the most common distribution channel for consumer goods?",
+      "a": ["Direct selling", "Wholesaler → Retailer → Consumer", "Manufacturer → Retailer → Consumer", "Manufacturer → Consumer"],
+      "c": 1
+    },
+    {
+      "q": "What is the main goal of advertising?",
+      "a": ["To inform", "To persuade", "To remind", "To sell"],
+      "c": 1
+    },
+    {
+      "q": "What is the process of gathering information about customers?",
+      "a": ["Market research", "Customer analysis", "Market segmentation", "Product development"],
+      "c": 0
+    },
+    {
+      "q": "What is e-marketing?",
+      "a": ["Marketing through social media", "Marketing through email", "Marketing through online platforms", "All of the above"],
+      "c": 3
+    },
+    {
+      "q": "What is a sales promotion technique that involves offering a discount?",
+      "a": ["Rebate", "Discount", "Free sample", "Loyalty program"],
+      "c": 1
+    },
+    {
+      "q": "What is a brand name that is associated with a specific product?",
+      "a": ["Generic brand", "Manufacturer brand", "Private brand", "Service brand"],
+      "c": 1
+    },
+    {
+      "q": "What is the main purpose of packaging?",
+      "a": ["To protect the product", "To promote the product", "To differentiate the product", "All of the above"],
+      "c": 3
+    },
+    {
+      "q": "What information is required on a product label?",
+      "a": ["Ingredients", "Price", "Manufacturer's name", "All of the above"],
+      "c": 3
+    },
+    {
+      "q": "What is an ethical consideration in marketing?",
+      "a": ["Truthfulness", "Fairness", "Transparency", "All of the above"],
+      "c": 3
+    },
+    {
+      "q": "What is the main challenge of international marketing?",
+      "a": ["Cultural differences", "Language barriers", "Different regulations", "All of the above"],
+      "c": 3
+    }
+  ],
+  "ACCOUNTING":[
+    {
+      "q": "What is the main purpose of branch accounts?",
+      "a": ["To record transactions of the head office", "To record transactions of the branch", "To calculate profit of the head office", "To calculate profit of the branch"],
+      "c": 1
+    },
+    {
+      "q": "What is the method of accounting used for branch accounts?",
+      "a": ["Double entry system", "Single entry system", "Cash system", "Accrual system"],
+      "c": 0
+    },
+    {
+      "q": "What is a joint venture?",
+      "a": ["A partnership between two or more persons", "A business owned by one person", "A company owned by shareholders", "A non-profit organization"],
+      "c": 0
+    },
+    {
+      "q": "How is profit or loss on a joint venture treated?",
+      "a": ["Shared equally among venturers", "Shared in the profit-sharing ratio", "Retained by the lead venturer", "Ignored"],
+      "c": 1
+    },
+    {
+      "q": "What is the main characteristic of a partnership?",
+      "a": ["Unlimited liability", "Limited liability", "Shared liability", "No liability"],
+      "c": 0
+    },
+    {
+      "q": "What is the document that outlines the terms of partnership?",
+      "a": ["Partnership deed", "Partnership agreement", "Memorandum of association", "Articles of association"],
+      "c": 0
+    },
+    {
+      "q": "What is the type of branch that maintains its own ledger?",
+      "a": ["Dependent branch", "Independent branch", "Foreign branch", "Local branch"],
+      "c": 1
+    },
+    {
+      "q": "What is the method of accounting for joint ventures?",
+      "a": ["Separate set of books", "Single entry system", "Cash system", "Accrual system"],
+      "c": 0
+    },
+    {
+      "q": "How is profit shared among partners in the absence of a partnership deed?",
+      "a": ["Equally", "In capital ratio", "In profit sharing ratio", "Not shared"],
+      "c": 0
+    },
+    {
+      "q": "What is the purpose of a branch adjustment account?",
+      "a": ["To record transactions of the branch", "To eliminate inter-branch transactions", "To calculate profit of the branch", "To calculate profit of the head office"],
+      "c": 1
+    },
+    {
+      "q": "What is the term for a venturer who contributes capital to the joint venture?",
+      "a": ["Active venturer", "Sleeping venturer", "Nominal venturer", "Quasi venturer"],
+      "c": 1
+    },
+    {
+      "q": "What is the accounting treatment for goodwill in a partnership?",
+      "a": ["Capitalized and amortized", "Written off immediately", "Shown as an asset", "Ignored"],
+      "c": 0
+    },
+    {
+      "q": "What is the method of valuing stock at the branch?",
+      "a": ["Cost price", "Selling price", "Market price", "Invoice price"],
+      "c": 3
+    },
+    {
+      "q": "What is the term for the process of winding up a joint venture?",
+      "a": ["Dissolution", "Liquidation", "Realization", "Termination"],
+      "c": 2
+    },
+    {
+      "q": "What is the term for a partner who is liable for the debts of the partnership?",
+      "a": ["Active partner", "Sleeping partner", "Nominal partner", "Quasi partner"],
+      "c": 0
+    }
+],
+  "ECONOMICS":[
+    {
+      "q": "The study of Economics is mainly concerned with how to",
+      "a": ["Rank individuals", "Share scarce wants given abundant resources", "Make choice when resources are inadequate", "Satisfy every member of all societies"],
+      "c": 2
+    },
+    {
+      "q": "Warehousing is an economic activity that falls under",
+      "a": ["Tertiary production", "Intermediate production", "Secondary production", "Primary production"],
+      "c": 0
+    },
+    {
+      "q": "Which of the following items is NOT classified as working capital?",
+      "a": ["Equipment", "Fuel", "Money to pay wages", "Semi-finished goods"],
+      "c": 0
+    },
+    {
+      "q": "The marks obtained are 9, 8, 7, 5, 7, 6, 8, 9 and 7. What is the median mark?",
+      "a": ["7", "7.5", "8", "8.5"],
+      "c": 0
+    },
+    {
+      "q": "If the demand for a commodity remains constant as price increases, the commodity is said to be",
+      "a": ["Price elastic", "Unit price elastic", "Price inelastic", "Perfectly price inelastic"],
+      "c": 3
+    },
+    {
+      "q": "Consumers have access to a variety of goods through the activities of",
+      "a": ["Retailers", "Wholesalers", "Petrol stations", "Mass media"],
+      "c": 0
+    },
+    {
+      "q": "National income is calculated mainly to",
+      "a": ["Determine how income is shared", "Help firms generate more funds", "Measure total economic performance", "Determine aid from other nations"],
+      "c": 2
+    },
+    {
+      "q": "The most liquid asset among the following is",
+      "a": ["Shares", "Bonds", "Cash", "Cheque"],
+      "c": 2
+    },
+    {
+      "q": "An example of government recurrent expenditure is",
+      "a": ["Building a school", "Paying salaries of workers", "Purchase of new vehicles", "Electrification projects"],
+      "c": 1
+    },
+    {
+      "q": "Tariffs, quotas and embargoes are examples of",
+      "a": ["Trade restrictions", "Foreign exchange policies", "Fiscal policies", "Monetary policies"],
+      "c": 0
+    },
+
+    {
+      "q": "Opportunity cost is defined as",
+      "a": ["Total cost of production", "Next best alternative forgone", "Money spent", "Cost of labour"],
+      "c": 1
+    },
+    {
+      "q": "Demand is best defined as",
+      "a": ["Desire for a commodity", "Want backed by ability to pay", "Supply of goods", "Need for goods"],
+      "c": 1
+    },
+    {
+      "q": "Supply refers to",
+      "a": ["Goods demanded", "Quantity producers are willing to sell", "Goods consumed", "Imported goods"],
+      "c": 1
+    },
+    {
+      "q": "The reward for labour is",
+      "a": ["Rent", "Interest", "Wages", "Profit"],
+      "c": 2
+    },
+    {
+      "q": "The reward for capital is",
+      "a": ["Rent", "Interest", "Wages", "Profit"],
+      "c": 1
+    },
+    {
+      "q": "Inflation refers to",
+      "a": ["Fall in prices", "Rise in general price level", "Stable prices", "Reduction in money"],
+      "c": 1
+    },
+    {
+      "q": "Money serves as a",
+      "a": ["Medium of exchange", "Tool of production", "Form of labour", "Type of capital"],
+      "c": 0
+    },
+    {
+      "q": "A market is a place where",
+      "a": ["Goods are only produced", "Buyers and sellers meet", "Goods are stored", "Prices are fixed"],
+      "c": 1
+    },
+    {
+      "q": "The law of demand states that",
+      "a": ["Price rises when demand rises", "Quantity demanded falls when price rises", "Demand increases with price", "Supply determines demand"],
+      "c": 1
+    },
+    {
+      "q": "The law of supply states that",
+      "a": ["Supply decreases with price", "Supply increases with price", "Demand equals supply", "Supply is constant"],
+      "c": 1
+    }
+  ],
+  "FOOD AND NUTRITION":[
+  {
+    "q": "Kitchen equipment are usually",
+    "a": ["Small tools", "Heavy and fixed tools", "Used for eating", "Made of plastic only"],
+    "c": 1
+  },
+  {
+    "q": "Which of the following is a kitchen utensil?",
+    "a": ["Refrigerator", "Freezer", "Spoon", "Cooker"],
+    "c": 2
+  },
+  {
+    "q": "One of the following is used for storage of food",
+    "a": ["Knife", "Blender", "Refrigerator", "Tray"],
+    "c": 2
+  },
+  {
+    "q": "Kitchen utensils are mainly",
+    "a": ["Electrical machines", "Small hand tools", "Used for decoration", "Used outside the kitchen"],
+    "c": 1
+  },
+  {
+    "q": "Labour-saving devices help to",
+    "a": ["Increase stress", "Waste time", "Make work easier", "Spoil food"],
+    "c": 2
+  },
+  {
+    "q": "Which of the following is a labour-saving device?",
+    "a": ["Tray", "Spoon", "Blender", "Plate"],
+    "c": 2
+  },
+  {
+    "q": "One factor to consider when choosing labour-saving devices is",
+    "a": ["Colour", "Cost", "Size of food", "Taste"],
+    "c": 1
+  },
+  {
+    "q": "Labour-saving devices reduce",
+    "a": ["Cooking", "Taste", "Tiredness", "Hunger"],
+    "c": 2
+  },
+  {
+    "q": "Time management means",
+    "a": ["Wasting time", "Planning and using time properly", "Sleeping while cooking", "Cooking slowly"],
+    "c": 1
+  },
+  {
+    "q": "Energy management helps to",
+    "a": ["Increase stress", "Reduce effort", "Waste food", "Delay cooking"],
+    "c": 1
+  },
+  {
+    "q": "Which of the following requires proper time management?",
+    "a": ["Sleeping", "Baking cake", "Playing football", "Reading"],
+    "c": 1
+  },
+  {
+    "q": "One way of saving time in the kitchen is",
+    "a": ["Delaying cooking", "Planning meals", "Avoiding cooking", "Wasting ingredients"],
+    "c": 1
+  },
+  {
+    "q": "A flour mixture is a combination of flour and",
+    "a": ["Stones", "Ingredients", "Sand", "Wood"],
+    "c": 1
+  },
+  {
+    "q": "Which of the following is a type of flour?",
+    "a": ["Palm oil", "Whole wheat flour", "Sugar", "Salt"],
+    "c": 1
+  },
+  {
+    "q": "Self-raising flour contains",
+    "a": ["Sugar", "Salt", "Raising agents", "Water"],
+    "c": 2
+  },
+  {
+    "q": "Gluten is a type of",
+    "a": ["Vitamin", "Fat", "Protein", "Mineral"],
+    "c": 2
+  },
+  {
+    "q": "Flour absorbs water to form",
+    "a": ["Oil", "Dough or batter", "Gas", "Salt"],
+    "c": 1
+  },
+  {
+    "q": "One example of food made from flour mixture is",
+    "a": ["Rice", "Yam", "Cake", "Beans"],
+    "c": 2
+  },
+  {
+    "q": "Proper care of kitchen utensils includes",
+    "a": ["Leaving them dirty", "Washing after use", "Throwing them away", "Hiding them"],
+    "c": 1
+  },
+  {
+    "q": "One importance of kitchen equipment is to",
+    "a": ["Decorate the house", "Make cooking easier", "Increase hunger", "Waste time"],
+    "c": 1
+  }
+],
+  "C.R.S":[
+   {q:"what title did John the Baptist use to describe Jesus", a:["The good shepherd","The lamb of GOD","The door","The King of kings"], c:1},
+   {q:"according to 1 Corinthians 13, what is the most important characteristic of love?", a:["it's loud and boastful","it's patient and kind","it's selfish and proud","it's temporary and fading"], c:1},
+   {q:"according to Romans 3:23, why did we need justification?", a:["because we are all righteous","because we have all sinned and fallen short of Gods Glory","because we are perfect","because we aren't worthy"], c:1},
+   {q:"how are we justified before God, according to Galatians 2:16?", a:["by observing the law","by doing good works","by faith in Jesus Christ","by our own efforts"], c:2},
+   {q:"what is the result of justification, according to Romans 5:1?", a:["we are at enmity to God","we have peace with God","we are condemned","we are justified by words "], c:1},
+   {q:"according to Romans 1:16-17, what is the means by which God's righteousness is revealed?", a:["through the law","through faith in Jesus Christ","through Gods works","through baptism"], c:1}, 
+   {q:"who is an example of someone who was justified by faith?", a:["Abraham","Chaucer","Moses","David"], c:0},
+   {q:"what is one of the fruits of justification, according to Galatians 5:22?", a:["peace","love","joy","all of the above"], c:3},
+   {q:"what is the meaning of 'old life' in the context of Christianity?", a:["living a life of obedience to Gods word","love","joy","all of the above"], c:0}
+], 
+
+  "LIT-IN-ENGLISH":[
+    {q:"Author of 'Hamlet'?", a:["Shakespeare","Chaucer","Dickens","Austen"], c:0},
+    {q:"Poetry is?", a:["Verse writing","Math","Science","Story"], c:0},
+    {q:"Simile example?", a:["As brave as a lion","Run fast","Big house","Read books"], c:0},
+    {q:"Metaphor example?", a:["Time is a thief","Tall boy","Blue sky","Eat rice"], c:0},
+    {q:"Prose is?", a:["Ordinary writing","Poem","Song","Drama"], c:0},
+    {q:"Novel is?", a:["Long story","Short story","Poem","Essay"], c:0},
+    {q:"Drama is?", a:["Play","Poem","Essay","Novel"], c:0},
+    {q:"Narrative means?", a:["Story telling","Math","Science","Cooking"], c:0},
+    {q:"Character in story?", a:["Person","Place","Thing","Event"], c:0},
+    {q:"Theme of story?", a:["Main idea","Name","Place","Time"], c:0}
+  ],
+  "BIOLOGY":[
+  {
+      "q": "Genetics is the study of",
+      "a": ["Heredity and variation", "Plants only", "Animals only", "Environment"],
+      "c": 0
+    },
+    {
+      "q": "Heredity refers to the",
+      "a": ["Transmission of traits from parents to offspring", "Growth of organisms", "Movement of organisms", "Feeding of organisms"],
+      "c": 0
+    },
+    {
+      "q": "The basic unit of heredity is the",
+      "a": ["Gene", "Chromosome", "Nucleus", "Cell"],
+      "c": 0
+    },
+    {
+      "q": "Genes are located on the",
+      "a": ["Chromosomes", "Nucleus", "Cytoplasm", "Ribosomes"],
+      "c": 0
+    },
+    {
+      "q": "The physical appearance of an organism is called",
+      "a": ["Phenotype", "Genotype", "Gene", "Allele"],
+      "c": 0
+    },
+    {
+      "q": "The genetic makeup of an organism is called",
+      "a": ["Genotype", "Phenotype", "Allele", "Chromosome"],
+      "c": 0
+    },
+    {
+      "q": "A trait that appears in the first generation is called",
+      "a": ["Dominant", "Recessive", "Hybrid", "Mutation"],
+      "c": 0
+    },
+    {
+      "q": "A trait that is hidden in the presence of another trait is called",
+      "a": ["Recessive", "Dominant", "Hybrid", "Allele"],
+      "c": 0
+    },
+    {
+      "q": "The scientist known as the father of genetics is",
+      "a": ["Gregor Mendel", "Charles Darwin", "Louis Pasteur", "Robert Hooke"],
+      "c": 0
+    },
+    {
+      "q": "The process by which organisms produce offspring is called",
+      "a": ["Reproduction", "Respiration", "Digestion", "Excretion"],
+      "c": 0
+    },
+    {
+      "q": "Reproduction involving two parents is called",
+      "a": ["Sexual reproduction", "Asexual reproduction", "Budding", "Fragmentation"],
+      "c": 0
+    },
+    {
+      "q": "Reproduction involving only one parent is called",
+      "a": ["Asexual reproduction", "Sexual reproduction", "Fertilization", "Pollination"],
+      "c": 0
+    },
+    {
+      "q": "The fusion of male and female gametes is called",
+      "a": ["Fertilization", "Pollination", "Germination", "Reproduction"],
+      "c": 0
+    },
+    {
+      "q": "Pollination is the transfer of pollen grains from",
+      "a": ["Anther to stigma", "Stigma to ovary", "Ovary to anther", "Leaf to stem"],
+      "c": 0
+    },
+    {
+      "q": "Pollination within the same flower is called",
+      "a": ["Self-pollination", "Cross-pollination", "Fertilization", "Germination"],
+      "c": 0
+    },
+    {
+      "q": "Pollination between different plants of the same species is called",
+      "a": ["Cross-pollination", "Self-pollination", "Fertilization", "Germination"],
+      "c": 0
+    },
+    {
+      "q": "The male reproductive cell is called",
+      "a": ["Sperm", "Ovum", "Embryo", "Foetus"],
+      "c": 0
+    },
+    {
+      "q": "The female reproductive cell is called",
+      "a": ["Ovum", "Sperm", "Embryo", "Foetus"],
+      "c": 0
+    },
+    {
+      "q": "The process by which organisms maintain constant internal conditions is called",
+      "a": ["Homeostasis", "Metabolism", "Respiration", "Digestion"],
+      "c": 0
+    },
+    {
+      "q": "Evolution refers to",
+      "a": ["Gradual change in organisms over time", "Growth of organisms", "Feeding of organisms", "Movement of organisms"],
+      "c": 0
+    },
+    {
+      "q": "The theory of evolution by natural selection was proposed by",
+      "a": ["Charles Darwin", "Gregor Mendel", "Robert Hooke", "Louis Pasteur"],
+      "c": 0
+    },
+    {
+      "q": "Ecology is the study of",
+      "a": ["Organisms and their environment", "Plants only", "Animals only", "Soil only"],
+      "c": 0
+    },
+    {
+      "q": "A group of organisms of the same species living together is called a",
+      "a": ["Population", "Community", "Ecosystem", "Habitat"],
+      "c": 0
+    },
+    {
+      "q": "A community consists of",
+      "a": ["Different populations living together", "One organism", "One species", "One plant"],
+      "c": 0
+    },
+    {
+      "q": "An ecosystem includes",
+      "a": ["Living and non-living components", "Animals only", "Plants only", "Soil only"],
+      "c": 0
+    },
+    {
+      "q": "The place where an organism lives is called its",
+      "a": ["Habitat", "Ecosystem", "Community", "Population"],
+      "c": 0
+    },
+    {
+      "q": "The process by which plants lose water through leaves is called",
+      "a": ["Transpiration", "Respiration", "Digestion", "Circulation"],
+      "c": 0
+    },
+    {
+      "q": "Organisms that produce their own food are called",
+      "a": ["Producers", "Consumers", "Decomposers", "Parasites"],
+      "c": 0
+    },
+    {
+      "q": "Organisms that feed on other organisms are called",
+      "a": ["Consumers", "Producers", "Decomposers", "Autotrophs"],
+      "c": 0
+    },
+    {
+      "q": "Organisms that break down dead plants and animals are called",
+      "a": ["Decomposers", "Producers", "Consumers", "Predators"],
+      "c": 0
+    }
+  ],
+  "GOVERNMENT":[
+    {
+      "q": "________ refers to the decision and actions taken by a state to pursue her interest within the global interest",
+      "a": ["Government policy", "Globalisation", "Interaction", "Foreign policy"],
+      "c": 3
+    },
+    {
+      "q": "The major feature of Nigeria foreign policy is",
+      "a": ["Fraud and corruption", "Economic growth", "Friendship and cooperation", "Embezzlement of funds"],
+      "c": 2
+    },
+    {
+      "q": "The Organisation of African Unity (OAU) was founded in",
+      "a": ["Britain", "USA", "Ethiopia", "South Sudan"],
+      "c": 2
+    },
+    {
+      "q": "The _______ is defined as a free association of the formal territories or colonies of the British Empire",
+      "a": ["United States", "United Nations", "Commonwealth", "British Empire"],
+      "c": 2
+    },
+    {
+      "q": "The paramount organ of Commonwealth membership has to do with the",
+      "a": ["Secretary", "Minister", "Senator", "Head of state"],
+      "c": 3
+    },
+    {
+      "q": "The following are the functions of Prime Ministers Conference except",
+      "a": ["Discussion of problems", "Receiving reports", "Approval of budget", "Harassing member state"],
+      "c": 3
+    },
+    {
+      "q": "The United Nations came into existence in",
+      "a": ["1960", "1976", "1945", "1937"],
+      "c": 2
+    },
+    {
+      "q": "Nigeria also belongs to international, regional or subregional organisation",
+      "a": ["True", "False", "None", "Both"],
+      "c": 0
+    },
+    {
+      "q": "The system of indirect rule introduced by the British colonial administration made use of",
+      "a": ["Police", "Military", "Traditional rulers", "Free press"],
+      "c": 2
+    },
+    {
+      "q": "The ECOWAS was founded in",
+      "a": ["Ghana", "Britain", "Lagos", "Abuja"],
+      "c": 2
+    },
+    {
+      "q": "The main aim of the United Nations is",
+      "a": ["To promote peace and security", "To control trade", "To colonize countries", "To set taxes"],
+      "c": 0
+    },
+    {
+      "q": "The primary goal of the African Union is to",
+      "a": ["Promote unity and development in Africa", "Control European trade", "Establish colonies", "Eliminate tourism"],
+      "c": 0
+    },
+    {
+      "q": "Which of the following is a principle of Nigeria’s foreign policy?",
+      "a": ["Non-interference in the affairs of other countries", "Aggressive expansion", "Colonial domination", "Isolationism"],
+      "c": 0
+    },
+    {
+      "q": "Diplomacy mainly involves",
+      "a": ["Negotiation between countries", "Military invasion", "Tax collection", "Population census"],
+      "c": 0
+    },
+    {
+      "q": "A bilateral agreement is an agreement between",
+      "a": ["Two countries", "Three countries", "A government and its citizens", "Political parties"],
+      "c": 0
+    },
+    {
+      "q": "A multilateral agreement involves",
+      "a": ["More than two countries", "Only two countries", "One country only", "Private organizations"],
+      "c": 0
+    },
+    {
+      "q": "The main organ of the United Nations responsible for maintaining international peace is",
+      "a": ["Security Council", "General Assembly", "Economic Council", "Secretariat"],
+      "c": 0
+    },
+    {
+      "q": "Nigeria's seat in the UN Security Council is classified as",
+      "a": ["Non-permanent", "Permanent", "Temporary", "Observer"],
+      "c": 0
+    },
+    {
+      "q": "Foreign aid is provided mainly to",
+      "a": ["Support development in recipient countries", "Exploit resources", "Create wars", "Enforce taxation"],
+      "c": 0
+    },
+    {
+      "q": "One of the main challenges in international relations is",
+      "a": ["Cultural differences", "Same language", "Single currency", "Identical laws"],
+      "c": 0
+    }
+  ],
+  "AGRICULTURE": [
+    {
+      "q": "Agricultural extension is the process of",
+      "a": ["Teaching farmers improved farming methods", "Selling farm produce", "Storing farm tools", "Planting crops"],
+      "c": 0
+    },
+    {
+      "q": "Agricultural extension officers work mainly to",
+      "a": ["Educate farmers", "Punish farmers", "Sell fertilizers", "Harvest crops"],
+      "c": 0
+    },
+    {
+      "q": "Farm planning is important because it",
+      "a": ["Helps organize farm activities", "Destroys farm produce", "Reduces crop yield", "Wastes time"],
+      "c": 0
+    },
+    {
+      "q": "A farm budget is a",
+      "a": ["Financial plan for farm activities", "Farm building", "Farm tool", "Farm machine"],
+      "c": 0
+    },
+    {
+      "q": "Farm records are important because they",
+      "a": ["Show farm progress", "Destroy farm information", "Increase pests", "Reduce production"],
+      "c": 0
+    },
+    {
+      "q": "Marketing of agricultural products involves",
+      "a": ["Buying and selling farm produce", "Planting crops", "Harvesting crops", "Fertilizing soil"],
+      "c": 0
+    },
+    {
+      "q": "The movement of farm produce from farm to consumers is called",
+      "a": ["Distribution", "Planting", "Irrigation", "Harvesting"],
+      "c": 0
+    },
+    {
+      "q": "Agricultural credit refers to",
+      "a": ["Loans given to farmers", "Farm labour", "Farm produce", "Farm machinery"],
+      "c": 0
+    },
+    {
+      "q": "One source of agricultural credit is",
+      "a": ["Banks", "Schools", "Hospitals", "Churches"],
+      "c": 0
+    },
+    {
+      "q": "Cooperatives are formed mainly to",
+      "a": ["Help members improve production and marketing", "Punish farmers", "Reduce crop yield", "Destroy crops"],
+      "c": 0
+    },
+    {
+      "q": "A cooperative society is owned by",
+      "a": ["Its members", "The government", "Farmers only", "Traders"],
+      "c": 0
+    },
+    {
+      "q": "Farm mechanization means the use of",
+      "a": ["Machines in farming", "Animals in farming", "Tools only", "Water only"],
+      "c": 0
+    },
+    {
+      "q": "One advantage of farm mechanization is",
+      "a": ["Increased production", "Reduced production", "Destruction of crops", "Increase in labour"],
+      "c": 0
+    },
+    {
+      "q": "A tractor is mainly used for",
+      "a": ["Ploughing land", "Harvesting crops", "Watering crops", "Planting seeds"],
+      "c": 0
+    },
+    {
+      "q": "The machine used for harvesting grains is the",
+      "a": ["Harvester", "Plough", "Sprayer", "Rake"],
+      "c": 0
+    },
+    {
+      "q": "Agricultural insurance helps farmers to",
+      "a": ["Reduce risks", "Destroy crops", "Increase pests", "Stop farming"],
+      "c": 0
+    },
+    {
+      "q": "Risk in agriculture may be caused by",
+      "a": ["Drought", "Sunshine", "Rainfall", "Wind only"],
+      "c": 0
+    },
+    {
+      "q": "Agricultural development refers to",
+      "a": ["Improvement in farming practices", "Destruction of farms", "Reduction in crop yield", "Abandonment of farms"],
+      "c": 0
+    },
+    {
+      "q": "One importance of agriculture to the economy is",
+      "a": ["Provision of food", "Causing unemployment", "Destroying industries", "Reducing trade"],
+      "c": 0
+    },
+    {
+      "q": "Farm management deals with",
+      "a": ["Efficient use of farm resources", "Destroying farm resources", "Abandoning farms", "Reducing production"],
+      "c": 0
+    },
+    {
+      "q": "A farm manager is responsible for",
+      "a": ["Organizing farm activities", "Destroying farm tools", "Reducing crop yield", "Abandoning farm work"],
+      "c": 0
+    },
+    {
+      "q": "Capital in agriculture refers to",
+      "a": ["Money used in farming", "Crops grown on farms", "Animals on farms", "Farm buildings only"],
+      "c": 0
+    },
+    {
+      "q": "Labour in agriculture refers to",
+      "a": ["Human effort used in farming", "Machines only", "Crops only", "Animals only"],
+      "c": 0
+    },
+    {
+      "q": "Land in agriculture refers to",
+      "a": ["Natural resource used for farming", "Water only", "Air only", "Labour only"],
+      "c": 0
+    },
+    {
+      "q": "One example of fixed capital is",
+      "a": ["Farm buildings", "Seeds", "Fertilizer", "Feed"],
+      "c": 0
+    },
+    {
+      "q": "One example of working capital is",
+      "a": ["Seeds", "Land", "Farm house", "Barn"],
+      "c": 0
+    },
+    {
+      "q": "Farm inventory refers to the",
+      "a": ["List of farm assets and materials", "List of crops only", "List of animals only", "List of workers"],
+      "c": 0
+    },
+    {
+      "q": "Agricultural research helps to",
+      "a": ["Develop improved farming methods", "Destroy crops", "Reduce farm productivity", "Stop farming"],
+      "c": 0
+    },
+    {
+      "q": "One function of agricultural research institutes is to",
+      "a": ["Develop improved crop varieties", "Destroy crops", "Reduce farming", "Stop agriculture"],
+      "c": 0
+    },
+    {
+      "q": "Agricultural education helps to",
+      "a": ["Train people in farming practices", "Reduce knowledge", "Destroy crops", "Stop farming"],
+      "c": 0
+    }
+  ]
+         
+         
+};
+
+let examInterval = null;
+const DURATION_SECONDS = 25 * 60;
+
+const startBtn = document.getElementById('startBtn');
+const submitBtn = document.getElementById('submitBtn');
+const timerDisplay = document.getElementById('timer');
+const examForm = document.getElementById('exam');
+
+startBtn.addEventListener('click', startExam);
+submitBtn.addEventListener('click', submitExam);
+
+const validCodes = ["3654","7500","6643","5988","6219","4881","8005","8431","7073","4979","4411"];
+
+function startExam(){
+  const name = document.getElementById('student_name').value.trim();
+  const code = document.getElementById('code').value.trim();
+  const subject = document.getElementById('subject').value;
+
+  if(!name){ alert('Enter student name.'); return; }
+  if(!/^\d{4}$/.test(code)){ alert('Enter a 4-digit exam code.'); return; }
+  if(!validCodes.includes(code)){ alert('Invalid exam code.'); return; }
+  if(!questionsDB[subject]){ alert('Selected subject not found.'); return; }
+
+  document.getElementById('subjectTitle').textContent = subject + ' Examination';
+  loadQuestions(subject);
+  examForm.style.display = 'block';
+  startBtn.disabled = true;
+  if(examInterval){ clearInterval(examInterval); examInterval=null; }
+  startTimer(DURATION_SECONDS);
+}
+
+function loadQuestions(subject){
+  const qArea = document.getElementById('questions');
+  qArea.innerHTML = '';
+
+  // Shuffle questions
+  const list = shuffleArray(questionsDB[subject]);
+
+  list.forEach((item,index)=>{
+
+    // Shuffle options
+    let options = item.a.map((ans, i) => ({
+        text: ans,
+        isCorrect: i === item.c
+    }));
+
+    options = shuffleArray(options);
+
+    const answersHtml = options.map((opt,j)=>
+      `<label style="font-weight:400;">
+        <input type="radio" name="q${index}" value="${opt.isCorrect ? 1 : 0}">
+        ${opt.text}
+      </label><br>`
+    ).join('');
+
+    qArea.insertAdjacentHTML('beforeend',
+      `<div class="question-box">
+        <p>${index+1}. ${item.q}</p>
+        ${answersHtml}
+      </div>`
+    );
+  });
+
+  // Save shuffled list globally for marking
+  window.currentQuestions = list;
+}
+
+function startTimer(durationSeconds){
+  let remaining = durationSeconds;
+  updateTimerDisplay(remaining);
+  examInterval = setInterval(()=>{
+    remaining--;
+    if(remaining<0){ clearInterval(examInterval); examInterval=null; alert('Time is up. Submitting exam.'); submitExam(); return; }
+    updateTimerDisplay(remaining);
+  },1000);
+}
+
+function updateTimerDisplay(secondsLeft){
+  const min = String(Math.floor(secondsLeft/60)).padStart(2,'0');
+  const sec = String(secondsLeft%60).padStart(2,'0');
+  timerDisplay.textContent = `Time Left: ${min}:${sec}`;
+}
+function shuffleArray(array) {
+  let newArray = [...array]; // copy to avoid modifying original
+  for (let i = newArray.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+  }
+  return newArray;
+}
+function submitExam(){
+  if(examInterval){ clearInterval(examInterval); examInterval=null; }
+
+  const list = window.currentQuestions;
+  let correct = 0;
+
+  list.forEach((q,i)=>{
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(sel && sel.value == "1") correct++;
+  });
+
+  const finalScore = correct * 3;
+  alert('Your score is ' + finalScore + ' / ' + (list.length * 3));
+  location.reload();
+}
+</script>
+</body>
+</html>
